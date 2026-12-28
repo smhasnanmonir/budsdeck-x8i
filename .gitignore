@@ -1,0 +1,18 @@
+# Build outputs
+/build/
+/.mygo/
+mygo_windows_*.syso
+*.exe
+*.test
+*.out
+*.log
+
+# Local development notes and research material (not part of the repository)
+/PROJECT_CONTEXT.md
+/MYGO-GUIDE.md
+/reference/
+/screenshots/real-*.png
+
+# OS clutter
+.DS_Store
+Thumbs.db

@@ -1,0 +1,19 @@
+{
+  "name": "BudsDeck",
+  "slug": "budsdeck",
+  "identifier": "dev.budsdeck.app",
+  "version": "0.1.0",
+  "out": "build",
+  "icon": "resources/icon.png",
+  "main": "./cmd/budsdeck",
+  "copyright": "Copyright 2026 BudsDeck contributors",
+  "publisher": "BudsDeck contributors",
+  "license": "MIT",
+  "windows": {
+    "displayName": "BudsDeck"
+  },
+  "linux": {
+    "maintainer": "BudsDeck contributors",
+    "comment": "Companion app for HONOR CHOICE Earbuds X8i"
+  }
+}
