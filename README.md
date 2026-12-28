@@ -1,5 +1,7 @@
 # BudsDeck
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 BudsDeck is a native Windows desktop app for controlling the **HONOR CHOICE Earbuds X8i** (`VLN-ME00`, product `AXRM`). It talks to the earbuds directly over Bluetooth Classic RFCOMM SPP, so battery level, noise control, Find earbuds, shortcuts and sound modes are available on a PC without HONOR AI Space, an account, or a network connection.
 
 It is written in Go with [MyGo](https://mygo.run/docs) (`github.com/egoist/mygo` v1.0.0-beta.17). The UI is drawn natively by MyGo; there is no browser or webview, and the whole app builds with `CGO_ENABLED=0`. A built-in X8i simulator lets you try every screen without Bluetooth hardware.
@@ -108,6 +110,7 @@ third_party/winrt-go/      Vendored MIT WinRT projection for StreamSocket
 resources/icon.png         Application icon rendered from the SVG source
 screenshots/               Rendered demo screenshots
 typography.md              Typography source specification
+THIRD_PARTY_NOTICES.md     Licenses of bundled third-party components
 ```
 
 ## Running, testing and building
@@ -186,9 +189,24 @@ go test ./internal/ui/art -run TestWriteAppIcon -v   # regenerates resources/ico
 
 BudsDeck controls settings only; audio still plays through normal Windows Bluetooth. By design it does not update firmware, reset the earbuds, unpair devices, send connection-legality commands, expose logs or temperature services, or provide a custom EQ. The app is a third-party project and is not affiliated with HONOR.
 
+## License
+
+BudsDeck's own code and original SVG artwork are licensed under the
+[MIT + No Capture License 1.1 (MITNC-1.1)](https://github.com/the-shop/mitnc),
+the full text of which is in [`LICENSE`](LICENSE). It is a source-available
+license, not OSI-approved open source: it grants MIT-style rights to use, copy,
+modify, distribute and sell the work to everyone except the Excluded Parties
+defined in Section 2(a) (entities that train on public work while restricting
+public research or VIP-gating frontier models). GitHub classifies it as
+"Other". Commercial use, forks and redistribution are free for everyone who is
+not an Excluded Party.
+
+Bundled and dependency components keep their own licenses; see
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
 ## Credits and licenses
 
-- **BudsDeck** code and original SVG artwork: MIT, see [`LICENSE`](LICENSE).
+- **BudsDeck** code and original SVG artwork: [MITNC-1.1](LICENSE), Copyright (c) 2026 BudsDeck contributors.
 - **MyGo** (`github.com/egoist/mygo`, MIT): native UI, windowing and packaging.
 - **winrt-go** (`third_party/winrt-go`, MIT © 2022 SALTO SYSTEMS, S.L.): WinRT projection used for Windows `StreamSocket` RFCOMM; vendored with its license.
 - **go-ole** (MIT): COM/WinRT interop.
