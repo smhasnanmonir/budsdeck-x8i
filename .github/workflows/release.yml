@@ -37,9 +37,11 @@ jobs:
           pattern: budsdeck-*
           merge-multiple: true
           path: dist
-      - name: Create checksums
+      - name: Collect packages and create checksums
         run: |
-          cd dist
+          mkdir release
+          find dist -type f -exec cp {} release/ \;
+          cd release
           ls -l
           sha256sum * > SHA256SUMS
           cat SHA256SUMS
@@ -59,4 +61,4 @@ jobs:
               --notes-file .github/release-notes.md \
               "${extra[@]}"
           fi
-          gh release upload "$GITHUB_REF_NAME" dist/* --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload "$GITHUB_REF_NAME" release/* --clobber --repo "$GITHUB_REPOSITORY"
