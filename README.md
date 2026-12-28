@@ -111,6 +111,11 @@ resources/icon.png         Application icon rendered from the SVG source
 screenshots/               Rendered demo screenshots
 typography.md              Typography source specification
 THIRD_PARTY_NOTICES.md     Licenses of bundled third-party components
+.github/
+  workflows/ci.yml         Format, test, vet and package builds on pushes and pull requests
+  workflows/build.yml      Reusable matrix build for Windows, Linux and macOS packages
+  workflows/release.yml    Tag-driven release publishing with checksums
+  release-notes.md         Notes attached to published GitHub releases
 ```
 
 ## Running, testing and building
@@ -123,14 +128,35 @@ Requirements:
 
 ```sh
 go tool mygo dev      # run the native app with live rebuild
-go tool mygo build    # create build/windows-amd64/BudsDeck.exe and the installer
+go tool mygo build    # package for the current machine
+go tool mygo build -platform "windows/amd64,windows/arm64,linux/amd64,linux/arm64"   # cross-package desktop targets
 go test ./...         # unit, protocol, controller and headless UI tests
 go vet ./...          # standard vet
 go tool mygo vet .    # MyGo native UI checks
 CGO_ENABLED=0 go build ./...
 ```
 
-The packaged build writes `build/windows-amd64/BudsDeck.exe` (about 13 MB) and `build/windows-amd64/budsdeck-setup-0.1.0-amd64.exe` (about 4.6 MB).
+The packaged build writes `build/windows-amd64/BudsDeck.exe` (about 13 MB) and `build/windows-amd64/budsdeck-setup-0.1.0-amd64.exe` (about 4.6 MB) on Windows. Other targets write to `build/<os>-<arch>/`; for example Linux gets an executable, archive, `.deb`, `.rpm` and `PKGBUILD`, macOS gets a `.app` bundle and `.dmg`, and `windows/arm64` gets an ARM64 installer.
+
+### GitHub Actions and releases
+
+Three workflows in `.github/workflows` build and publish the app:
+
+- **CI** (`ci.yml`) runs on pushes to `main`, pull requests and manual dispatches. A test job checks formatting, runs `go test ./... -count=1`, `go vet ./...`, `go tool mygo vet .` and a cgo-free build. A build job calls the reusable workflow and uploads the installers as run artifacts.
+- **Build bundles** (`build.yml`) is the shared build matrix:
+  - Windows: `windows/amd64` and `windows/arm64` installers, built on Ubuntu with NSIS.
+  - Linux: `linux/amd64` and `linux/arm64` archives, Debian and RPM packages, built on Ubuntu.
+  - macOS: one `darwin/universal` disk image for Apple Silicon and Intel, built on a macOS runner.
+- **Release** (`release.yml`) runs when a tag matching `v*` is pushed. It checks that the tag equals `v` plus the `version` in `mygo.json`, runs the same build matrix, generates `SHA256SUMS`, and publishes a GitHub Release with every installer, package and disk image.
+
+To publish a release, bump `version` in `mygo.json`, commit, then push a matching tag:
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Release builds are unsigned: macOS apps are ad-hoc signed (Gatekeeper may block them on other Macs) and Windows executables have no Authenticode signature (SmartScreen may warn). Signing can be added later with repository secrets and the MyGo signing options. Live Bluetooth control is Windows-only; the Linux and macOS builds carry every screen and the built-in X8i demo.
 
 ### Using live earbuds
 
