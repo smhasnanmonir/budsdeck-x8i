@@ -8,7 +8,7 @@
   "main": "./cmd/budsdeck",
   "copyright": "Copyright 2026 BudsDeck contributors",
   "publisher": "BudsDeck contributors",
-  "license": "MIT",
+  "license": "LicenseRef-MITNC-1.1",
   "windows": {
     "displayName": "BudsDeck"
   },
