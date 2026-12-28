@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 280" width="220" height="280">
+  <!-- Original BudsDeck illustration, hand-authored vector geometry. -->
+  <defs>
+    <radialGradient id="fShell" cx=".38" cy=".3" r=".78">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".5" stop-color="#F7F8FA"/>
+      <stop offset=".84" stop-color="#E7EAEF"/>
+      <stop offset="1" stop-color="#D5DAE2"/>
+    </radialGradient>
+    <radialGradient id="fTip" cx=".4" cy=".3" r=".74">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".46" stop-color="#F8F9FB"/>
+      <stop offset=".8" stop-color="#E8EBF0"/>
+      <stop offset="1" stop-color="#D2D8E1"/>
+    </radialGradient>
+    <linearGradient id="fStem" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#EEF1F5"/>
+      <stop offset=".22" stop-color="#FFFFFF"/>
+      <stop offset=".62" stop-color="#F3F5F8"/>
+      <stop offset="1" stop-color="#D8DDE5"/>
+    </linearGradient>
+    <linearGradient id="fShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9FAABB" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#9FAABB" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="fSoft" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#8A96A8" stop-opacity=".34"/>
+      <stop offset=".6" stop-color="#8A96A8" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#8A96A8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fBore" cx=".5" cy=".42" r=".6">
+      <stop offset="0" stop-color="#05070B"/>
+      <stop offset=".7" stop-color="#11161E"/>
+      <stop offset="1" stop-color="#2A313D"/>
+    </radialGradient>
+    <radialGradient id="fGround" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#4A5670" stop-opacity=".22"/>
+      <stop offset=".65" stop-color="#4A5670" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#4A5670" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="kStem" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E9EDF2"/>
+      <stop offset=".2" stop-color="#FFFFFF"/>
+      <stop offset=".7" stop-color="#F6F7FA"/>
+      <stop offset="1" stop-color="#DADFE7"/>
+    </linearGradient>
+    <radialGradient id="kTip" cx=".7" cy=".35" r=".8">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".6" stop-color="#EEF1F5"/>
+      <stop offset="1" stop-color="#CDD4DE"/>
+    </radialGradient>
+    <radialGradient id="touchHalo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#2F5BFF" stop-opacity=".34"/>
+      <stop offset=".72" stop-color="#2F5BFF" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#2F5BFF" stop-opacity="0"/>
+    </radialGradient>
+    <g id="budBack">
+      <!-- ear tip, side-on -->
+      <path d="M78 86 C52 86 34 106 34 131 C34 156 52 178 78 178 L92 172 L92 92 Z" fill="url(#kTip)" stroke="#D3D9E2" stroke-width=".8"/>
+      <path d="M50 96 C40 108 37 124 38 136 C39 150 44 162 52 170 C48 158 46 146 46 132 C46 118 47 106 50 96 Z" fill="#C9D0DA" opacity=".9"/>
+      <path d="M53 99 C49 112 48 124 48 134 C48 148 50 158 54 166" fill="none" stroke="#AEB7C4" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+      <path d="M60 92 C70 88 80 87 88 88" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+
+      <!-- shell behind the stem -->
+      <path d="M60 110 C60 74 86 48 120 48 C154 48 180 74 180 110 C180 146 154 172 120 172 C86 172 60 146 60 110 Z" fill="url(#fShell)" stroke="#D3D9E2" stroke-width=".8"/>
+      <path d="M72 90 C78 70 96 56 118 54" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+      <path d="M168 132 C160 152 144 166 124 170" fill="none" stroke="#C6CDD8" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+      <!-- soft shadow of the stem on the shell -->
+      <ellipse cx="146" cy="116" rx="12" ry="52" fill="url(#fSoft)"/>
+
+      <!-- stem plate -->
+      <rect x="90" y="60" width="56" height="208" rx="26" fill="url(#kStem)" stroke="#CDD3DD" stroke-width=".9"/>
+      <rect x="94.5" y="64.5" width="47" height="199" rx="21.5" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity=".95"/>
+      <rect x="95" y="65" width="46" height="198" rx="21" fill="none" stroke="#E0E5EC" stroke-width=".7" transform="translate(.8 .8)"/>
+      <path d="M101 90 L101 236" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+      <path d="M137 96 L137 232" fill="none" stroke="#D5DBE4" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+    </g>
+  </defs>
+  <ellipse cx="114" cy="272" rx="50" ry="6" fill="url(#fGround)"/>
+  <use href="#budBack"/>
+  <!-- tap point at the top of the stem -->
+  <circle cx="118" cy="100" r="42" fill="url(#touchHalo)"/>
+  <circle cx="118" cy="100" r="33" fill="#2F5BFF" opacity=".22"/>
+  <circle cx="118" cy="100" r="24" fill="#2952F5"/>
+</svg>

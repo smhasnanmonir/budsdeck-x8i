@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <!-- Original BudsDeck illustration, hand-authored vector geometry. -->
+  <defs>
+    <radialGradient id="fShell" cx=".38" cy=".3" r=".78">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".5" stop-color="#F7F8FA"/>
+      <stop offset=".84" stop-color="#E7EAEF"/>
+      <stop offset="1" stop-color="#D5DAE2"/>
+    </radialGradient>
+    <radialGradient id="fTip" cx=".4" cy=".3" r=".74">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".46" stop-color="#F8F9FB"/>
+      <stop offset=".8" stop-color="#E8EBF0"/>
+      <stop offset="1" stop-color="#D2D8E1"/>
+    </radialGradient>
+    <linearGradient id="fStem" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#EEF1F5"/>
+      <stop offset=".22" stop-color="#FFFFFF"/>
+      <stop offset=".62" stop-color="#F3F5F8"/>
+      <stop offset="1" stop-color="#D8DDE5"/>
+    </linearGradient>
+    <linearGradient id="fShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9FAABB" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#9FAABB" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="fSoft" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#8A96A8" stop-opacity=".34"/>
+      <stop offset=".6" stop-color="#8A96A8" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#8A96A8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fBore" cx=".5" cy=".42" r=".6">
+      <stop offset="0" stop-color="#05070B"/>
+      <stop offset=".7" stop-color="#11161E"/>
+      <stop offset="1" stop-color="#2A313D"/>
+    </radialGradient>
+    <radialGradient id="fGround" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#4A5670" stop-opacity=".22"/>
+      <stop offset=".65" stop-color="#4A5670" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#4A5670" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="kStem" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E9EDF2"/>
+      <stop offset=".2" stop-color="#FFFFFF"/>
+      <stop offset=".7" stop-color="#F6F7FA"/>
+      <stop offset="1" stop-color="#DADFE7"/>
+    </linearGradient>
+    <radialGradient id="kTip" cx=".7" cy=".35" r=".8">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".6" stop-color="#EEF1F5"/>
+      <stop offset="1" stop-color="#CDD4DE"/>
+    </radialGradient>
+    <radialGradient id="hCase" cx=".4" cy=".28" r=".78">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".5" stop-color="#F8F9FB"/>
+      <stop offset=".82" stop-color="#E9ECF1"/>
+      <stop offset="1" stop-color="#D6DBE3"/>
+    </radialGradient>
+    <linearGradient id="hLower" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#DDE2E9" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#C9D0DA" stop-opacity=".55"/>
+    </linearGradient>
+    <radialGradient id="hGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#E3EBFA" stop-opacity=".6"/>
+      <stop offset=".6" stop-color="#E9EFFA" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <g id="budFront">
+      <!-- stem -->
+      <path d="M77 132 L77 238 C77 253 87 261 100 261 C113 261 123 253 123 238 L123 132 Z" fill="url(#fStem)" stroke="#D3D9E2" stroke-width=".8"/>
+      <path d="M83.5 166 L83.5 238 C83.5 246 87 251 92 253.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity=".95"/>
+      <path d="M118 160 L118 240" fill="none" stroke="#CDD3DD" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+      <path d="M95 260.2 C97.5 257.6 102.5 257.6 105 260.2" fill="none" stroke="#BCC4D0" stroke-width="1"/>
+      <!-- shell underside shadow on the stem -->
+      <path d="M77 150 C92 148 110 142 123 134 L123 172 C108 174 92 174 77 174 Z" fill="url(#fShade)"/>
+
+      <!-- shell -->
+      <path d="M77 156 C60 148 44 128 44 102 C44 72 66 50 96 50 C126 50 148 72 146 100 C145 118 136 132 124 140 C108 146 92 152 77 156 Z" fill="url(#fShell)"/>
+      <path d="M77 156 C60 148 44 128 44 102 C44 72 66 50 96 50 C126 50 148 72 146 100" fill="none" stroke="#D3D9E2" stroke-width=".8"/>
+      <path d="M55 92 C58 72 72 58 92 55" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".95"/>
+      <path d="M50 120 C56 136 66 146 78 151" fill="none" stroke="#C9D0DB" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+      <!-- microphone slot -->
+      <g transform="rotate(-32 64 77)">
+        <rect x="61.4" y="71.5" width="5.2" height="11" rx="2.6" fill="#262C36"/>
+        <rect x="62.7" y="73.2" width="1.4" height="5" rx=".7" fill="#5A6475" opacity=".8"/>
+      </g>
+
+      <!-- tip casts a soft shadow onto the shell -->
+      <ellipse cx="98" cy="128" rx="16" ry="40" fill="url(#fSoft)"/>
+
+      <!-- silicone ear tip -->
+      <path d="M90 124 C88 96 108 76 134 76 C160 76 178 98 178 126 C178 156 158 176 132 176 C108 176 92 152 90 124 Z" fill="url(#fTip)" stroke="#D3D9E2" stroke-width=".8"/>
+      <path d="M100 104 C106 88 120 80 136 80" fill="none" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" opacity=".95"/>
+      <path d="M95 146 C102 164 116 174 132 175" fill="none" stroke="#C0C8D4" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      <path d="M170 104 C176 118 176 138 168 152" fill="none" stroke="#C9D0DB" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
+
+      <!-- nozzle opening -->
+      <g transform="rotate(20 151 132)">
+        <ellipse cx="151" cy="132" rx="15.5" ry="22" fill="#EEF1F5" stroke="#CAD1DC" stroke-width=".8"/>
+        <ellipse cx="151.6" cy="132.4" rx="12.6" ry="19" fill="#C4CCD7"/>
+        <ellipse cx="152" cy="132.8" rx="10.6" ry="16.6" fill="url(#fBore)"/>
+        <path d="M144.6 122 C142.4 128 142.6 137 145.6 144" fill="none" stroke="#3B4555" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+        <path d="M138.4 124 C139.4 117 143 112 148 110" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity=".95"/>
+      </g>
+    </g>
+    <g id="budBack">
+      <!-- ear tip, side-on -->
+      <path d="M78 86 C52 86 34 106 34 131 C34 156 52 178 78 178 L92 172 L92 92 Z" fill="url(#kTip)" stroke="#D3D9E2" stroke-width=".8"/>
+      <path d="M50 96 C40 108 37 124 38 136 C39 150 44 162 52 170 C48 158 46 146 46 132 C46 118 47 106 50 96 Z" fill="#C9D0DA" opacity=".9"/>
+      <path d="M53 99 C49 112 48 124 48 134 C48 148 50 158 54 166" fill="none" stroke="#AEB7C4" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+      <path d="M60 92 C70 88 80 87 88 88" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+
+      <!-- shell behind the stem -->
+      <path d="M60 110 C60 74 86 48 120 48 C154 48 180 74 180 110 C180 146 154 172 120 172 C86 172 60 146 60 110 Z" fill="url(#fShell)" stroke="#D3D9E2" stroke-width=".8"/>
+      <path d="M72 90 C78 70 96 56 118 54" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+      <path d="M168 132 C160 152 144 166 124 170" fill="none" stroke="#C6CDD8" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+      <!-- soft shadow of the stem on the shell -->
+      <ellipse cx="146" cy="116" rx="12" ry="52" fill="url(#fSoft)"/>
+
+      <!-- stem plate -->
+      <rect x="90" y="60" width="56" height="208" rx="26" fill="url(#kStem)" stroke="#CDD3DD" stroke-width=".9"/>
+      <rect x="94.5" y="64.5" width="47" height="199" rx="21.5" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity=".95"/>
+      <rect x="95" y="65" width="46" height="198" rx="21" fill="none" stroke="#E0E5EC" stroke-width=".7" transform="translate(.8 .8)"/>
+      <path d="M101 90 L101 236" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+      <path d="M137 96 L137 232" fill="none" stroke="#D5DBE4" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+    </g>
+  </defs>
+  <circle cx="246" cy="190" r="190" fill="url(#hGlow)"/>
+  <g transform="translate(-31 -18)">
+    <!-- ground shadow -->
+    <ellipse cx="318" cy="348" rx="150" ry="13" fill="url(#fGround)"/>
+    <ellipse cx="120" cy="290" rx="44" ry="6" fill="url(#fGround)"/>
+
+    <!-- charging case: wide pebble with a straight seam -->
+    <path d="M168 236 C168 168 232 128 318 128 C404 128 468 168 468 236 C468 304 404 344 318 344 C232 344 168 304 168 236 Z" fill="url(#hCase)" stroke="#D6DBE3" stroke-width=".9"/>
+    <path d="M168 236 C168 304 232 344 318 344 C404 344 468 304 468 236 C430 258 206 258 168 236 Z" fill="url(#hLower)"/>
+    <path d="M196 176 C218 148 258 134 300 132" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity=".95"/>
+    <path d="M436 170 C452 188 460 206 462 224" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <!-- seam -->
+    <path d="M169.5 222 C230 230 406 230 466.5 222" fill="none" stroke="#9CA6B5" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M171 225.6 C232 233.4 404 233.4 465 225.6" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".95"/>
+    <!-- indicator -->
+    <circle cx="318" cy="306" r="2.6" fill="#E9EDF2" stroke="#C9D0DA" stroke-width=".6"/>
+
+    <!-- left earbud, outer side -->
+    <g transform="translate(51 98) scale(.68)"><use href="#budBack"/></g>
+
+    <!-- right earbud above the case -->
+    <g transform="translate(299 21) scale(-.72 .72)"><use href="#budFront"/></g>
+  </g>
+</svg>
