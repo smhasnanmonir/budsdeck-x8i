@@ -34,7 +34,7 @@ jobs:
               build/linux-arm64/*.rpm
           - name: macOS
             key: macos
-            os: macos-latest
+            os: macos-15
             platform: darwin/universal
             files: |
               build/darwin-universal/*.dmg
