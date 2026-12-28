@@ -1,0 +1,57 @@
+name: Build bundles
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            key: windows
+            os: ubuntu-latest
+            platform: windows/amd64,windows/arm64
+            files: |
+              build/windows-amd64/*-setup-*.exe
+              build/windows-arm64/*-setup-*.exe
+          - name: Linux
+            key: linux
+            os: ubuntu-latest
+            platform: linux/amd64,linux/arm64
+            files: |
+              build/linux-amd64/*.tar.gz
+              build/linux-amd64/*.deb
+              build/linux-amd64/*.rpm
+              build/linux-arm64/*.tar.gz
+              build/linux-arm64/*.deb
+              build/linux-arm64/*.rpm
+          - name: macOS
+            key: macos
+            os: macos-latest
+            platform: darwin/universal
+            files: |
+              build/darwin-universal/*.dmg
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Install NSIS for Windows installers
+        if: matrix.name == 'Windows'
+        run: sudo apt-get update && sudo apt-get install -y nsis
+      - name: Build packages
+        run: go tool mygo build -platform "${{ matrix.platform }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: budsdeck-${{ matrix.key }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+          retention-days: 14
